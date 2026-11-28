@@ -8,11 +8,17 @@ app = FastAPI(
     description="Extract oauth_id_token and oauth_access_token from cookies.",
 )
 
+allowed_origins = [
+    origin.strip()
+    for origin in os.getenv("ALLOWED_ORIGINS", "http://localhost:3000").split(",")
+    if origin.strip()
+]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # You may restrict this to certain domains
+    allow_origins=allowed_origins,  # Configure via ALLOWED_ORIGINS env var (comma-separated)
     allow_credentials=True,
-    allow_methods=["*"],
+    allow_methods=["GET"],
     allow_headers=["*"],
 )
 
